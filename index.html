@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Элик в ДК «Электрон» — Быт и культура народов Удмуртии</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">ДК «Электрон» | Экскурсия</span>
+        <h1 id="platform-title">Быт и культура народов Удмуртии</h1>
+      </div>
+
+      <div class="header-actions">
+        <div class="progress-box" role="status" aria-live="polite">
+          <div class="progress-text">
+            <span>Прогресс</span>
+            <strong id="progress-percent">0%</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <button type="button" class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-drawer">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <nav class="main-nav" id="nav-drawer" aria-label="Разделы платформы">
+      <div class="drawer-header">
+        <span class="drawer-title">Меню экскурсии</span>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Закрыть меню">✕</button>
+      </div>
+
+      <div class="container nav-inner">
+        <div class="nav-links">
+          <button type="button" class="nav-btn active" data-tab="hall">
+            <span class="icon-slot" data-icon="hall"></span>
+            <span>Зал экскурсии</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="game">
+            <span class="icon-slot" data-icon="game"></span>
+            <span>Собери выставку</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="quiz">
+            <span class="icon-slot" data-icon="quiz"></span>
+            <span>Проверка знаний</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="passport">
+            <span class="icon-slot" data-icon="passport"></span>
+            <span>Мой путь</span>
+          </button>
+        </div>
+
+        <div class="nickname-box">
+          <label for="nickname-input" class="visually-hidden">Твой ник</label>
+          <input type="text" id="nickname-input" maxlength="20" placeholder="Твой ник..." aria-label="Твой ник">
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main class="container main-content" id="main-content">
+    <div id="status-banner" class="status-banner hidden" role="alert"></div>
+
+    <section id="tab-hall" class="tab-section active" aria-labelledby="hall-heading">
+      <div class="section-head">
+        <h2 id="hall-heading">Виртуальный зал ДК «Электрон»</h2>
+        <p id="excursion-topic" class="subtitle"></p>
+      </div>
+
+      <div id="peoples-overview" class="peoples-grid"></div>
+
+      <div class="filter-bar" role="group" aria-label="Фильтр по народам">
+        <button type="button" class="filter-btn active" data-filter="all">Все экспонаты</button>
+        <button type="button" class="filter-btn" data-filter="udmurts">Удмурты</button>
+        <button type="button" class="filter-btn" data-filter="russians">Русские</button>
+      </div>
+
+      <div id="items-grid" class="items-grid"></div>
+    </section>
+
+    <section id="tab-game" class="tab-section" aria-labelledby="game-heading" hidden>
+      <div class="section-head">
+        <h2 id="game-heading">Собери выставку ДК «Электрон»</h2>
+        <p class="subtitle">Выбери экспонат, а затем нажми на подходящую табличку с описанием.</p>
+      </div>
+
+      <div class="match-board">
+        <div class="match-col">
+          <h3>Экспонаты</h3>
+          <div id="match-items" class="match-list"></div>
+        </div>
+        <div class="match-col">
+          <h3>Таблички с описанием</h3>
+          <div id="match-clues" class="match-list"></div>
+        </div>
+      </div>
+      <div id="game-feedback" class="feedback-box" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="tab-quiz" class="tab-section" aria-labelledby="quiz-heading" hidden>
+      <div class="section-head">
+        <h2 id="quiz-heading">Проверка знаний после экскурсии</h2>
+        <p class="subtitle">Ответь на вопросы по материалам экскурсии в ДК «Электрон».</p>
+      </div>
+
+      <div id="quiz-container" class="quiz-card"></div>
+    </section>
+
+    <section id="tab-passport" class="tab-section" aria-labelledby="passport-heading" hidden>
+      <div class="section-head">
+        <h2 id="passport-heading">Паспорт юного исследователя</h2>
+        <p class="subtitle">Здесь собраны твои достижения по материалам экскурсии в ДК «Электрон».</p>
+      </div>
+
+      <div class="passport-card">
+        <div class="passport-summary">
+          <p>Исследователь: <strong id="passport-name">Гость ДК «Электрон»</strong></p>
+          <p>Общий прогресс: <strong id="passport-total">0%</strong></p>
+        </div>
+
+        <h3>Коллекция значков</h3>
+        <div id="badges-grid" class="badges-grid"></div>
+
+        <div class="passport-actions">
+          <button type="button" id="reset-btn" class="btn btn-danger">Начать заново</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="elik-widget" id="elik-widget" aria-label="Проводник Элик">
+    <button type="button" class="elik-toggle" id="elik-toggle" aria-expanded="true" aria-controls="elik-body">
+      <span class="elik-avatar-wrap">
+        <img src="images/elik/wave.png" alt="Проводник Элик" class="elik-img" id="elik-img">
+
+      </span>
+      <span class="elik-info">
+        <span class="elik-name">Элик</span>
+        <span class="elik-mood-tag" id="elik-mood-tag">приветствует</span>
+      </span>
+      <span class="elik-chevron" id="elik-chevron" aria-hidden="true">▼</span>
+    </button>
+
+    <div class="elik-body" id="elik-body">
+      <p class="elik-speech" id="elik-speech" role="status" aria-live="polite">
+        Привет! Я Элик. Пойдём изучать материалы экскурсии ДК «Электрон»!
+      </p>
+      <div class="elik-controls">
+                <button type="button" class="btn btn-hint" id="elik-hint-btn" title="Подсказка (клавиша 7 или ?)">
+          <span class="icon-slot" data-icon="hint"></span>
+          <span>Подсказка <span class="desktop-shortcut">(Нажми 7)</span></span>
+        </button>
+
+      </div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Интерактивная платформа по материалам экскурсии в ДК «Электрон» | Без сбора персональных данных | UTF-8</p>
+      <p>© 2026 Злой Извозчик в Шляпе. Все права защищены.</p>
+    </div>
+  </footer>
+
+
+  <script src="/scripts/script.js"></script>
+</body>
+</html>
